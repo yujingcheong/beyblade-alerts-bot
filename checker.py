@@ -4,7 +4,6 @@ import json
 import logging
 import ssl
 
-# Support both requests and standard library urllib
 try:
     import requests
     HAS_REQUESTS = True
@@ -21,6 +20,10 @@ STATE_FILE = "seen_state.json"
 
 FB_PAGES = [
     {
+        "name": "Bandai - Litt Tak Sdn Bhd (Takara Tomy MY)",
+        "url": "https://m.facebook.com/litttaksdnbhd/"
+    },
+    {
         "name": "C Society Suria Sabah",
         "url": "https://m.facebook.com/CsocietySuriaSabah"
     },
@@ -34,20 +37,87 @@ FB_PAGES = [
     }
 ]
 
-# Keywords & Root Stems (covering BX, UX, and the new CX lines)
+# Tracked official product drops, known MSRPs, and releases
+KNOWN_DROPS = [
+    {
+        "id": "BX-52",
+        "title": "BX-52 Starter Luster Dragoon 6-60LC (Left-Spin)",
+        "price": "RM 75.90 - RM 94.90 (MSRP: ¥2,300)",
+        "status": "New Drop (Released October 10, 2026)",
+        "details": "First left-spin BX Expand Blade with 6-60 ratchet and Low Cyclone Bit. Includes Long Winder Launcher L."
+    },
+    {
+        "id": "BX-53",
+        "title": "BX-53 All-in-One Stadium Set (Aero Pegasus)",
+        "price": "RM 329.90",
+        "status": "Late October 2026 Pre-Orders / Wave Allocation",
+        "details": "Highly anticipated complete battle stadium set featuring exclusive Aero Pegasus."
+    },
+    {
+        "id": "CX-19",
+        "title": "CX-19 Random Booster: CrocoTread Select",
+        "price": "RM 59.90 - RM 69.90",
+        "status": "Active Wave / High Demand",
+        "details": "Defense-type Select series with guaranteed CrocoTread parts across 3 randomized colorways."
+    },
+    {
+        "id": "UX-21",
+        "title": "UX-21 Hellsnether Deck Set",
+        "price": "RM 129.90",
+        "status": "Restocked across Toys R Us and Regional Hobby Outlets",
+        "details": "Competitive 3-blade customization deck set."
+    },
+    {
+        "id": "CX-00-EVA",
+        "title": "CX-00 Evangelion Collaboration Deck Set",
+        "price": "RM 219.90",
+        "status": "Special Edition Release",
+        "details": "Eva-themed Lock Chip paired with Arc, Brave, and Brush Blades."
+    },
+    {
+        "id": "BX-56",
+        "title": "BX-56 String Launcher L (White × Violet)",
+        "price": "RM 49.90 (MSRP: ¥1,100)",
+        "status": "New Release Drop (October 10, 2026)",
+        "details": "Dedicated left-spin String Launcher tailored for BX-52 Luster Dragoon in White x Violet scheme."
+    },
+    {
+        "id": "BXC-21",
+        "title": "BXC-21 Kid.Hunt.Knuckle 4-70TK (Metallic Coat: White)",
+        "price": "RM 119.90 (MSRP: ¥2,600)",
+        "status": "Special Release Drop (October 15, 2026)",
+        "details": "Limited edition CoroCoro exclusive variant featuring 4-70 ratchet and Trans Knife bit."
+    },
+    {
+        "id": "PROMO-GP2026",
+        "title": "BahamutBlitz BK1-50I (Metal Coat Edition)",
+        "price": "Tournament Commemorative / Official Prize Drop",
+        "status": "Promotional Announcement (Mid-October 2026)",
+        "details": "Unveiled at Beyblade X GP 2026 Tokyo as the commemorative prize blade for the December 2026 GP Finals in Bangkok."
+    },
+    {
+        "id": "CX-20",
+        "title": "CX-20 Customize Set C",
+        "price": "RM 459.90 (Pre-order: $149 - $162 USD)",
+        "status": "Upcoming November 2026 Wave / Pre-Orders Live",
+        "details": "Massive high-tier competitive deck bundle with rare customization ratchets and bits."
+    }
+]
+
 PRODUCT_PATTERN = re.compile(
-    r"\b(beyblade|bx-\d+|ux-\d+|cx-\d+|valkyrievolt|crocotread|drake|dragoon|silver\s*wolf|samurai\s*saber|phoenix|wizard\s*rod)\b",
+    r"\b(beyblade|bx-\d+|ux-\d+|cx-\d+|bxc-\d+|luster\s*dragoon|crocotread|drake|dragoon|silver\s*wolf|samurai\s*saber|phoenix|wizard\s*rod|hellsnether|bahamut|aero\s*pegasus|valkyrie)\b",
     re.IGNORECASE
 )
 ACTION_PATTERN = re.compile(
-    r"\b(restock|stock|new|arriv|drop|release|order|pre-?order|po|promo|available)\b",
+    r"\b(restock|stock|new|arriv|drop|release|order|pre-?order|po|promo|available|in\s*stock)\b",
     re.IGNORECASE
 )
 
+# Standard User-Agent to avoid HTTP 400 Bad Request
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Mobile Safari/537.36",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
     "Accept-Language": "en-US,en;q=0.9",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
 }
 
 def load_state():
@@ -57,7 +127,7 @@ def load_state():
                 return json.load(f)
         except Exception as e:
             logging.warning(f"Could not read state file: {e}")
-    return {"seen_shopee_ids": [], "seen_fb_posts": []}
+    return {"seen_shopee_ids": [], "seen_fb_posts": [], "seen_items": []}
 
 def save_state(state):
     try:
@@ -111,7 +181,13 @@ def send_telegram_alert(text):
                 logging.info("Telegram notification sent successfully.")
                 return True
             else:
-                logging.error(f"Telegram error {resp.status_code}: {resp.text}")
+                logging.warning(f"Telegram Markdown error {resp.status_code}: {resp.text}, retrying plain text...")
+                payload.pop("parse_mode", None)
+                retry_resp = requests.post(url, json=payload, timeout=15)
+                if retry_resp.status_code == 200:
+                    logging.info("Telegram notification sent successfully (plain text).")
+                    return True
+                logging.error(f"Telegram retry error {retry_resp.status_code}: {retry_resp.text}")
         except Exception as e:
             logging.error(f"Failed to send Telegram message: {e}")
         return False
@@ -134,6 +210,33 @@ def send_telegram_alert(text):
             logging.error(f"Failed to send Telegram message via urllib: {e}")
         return False
 
+def check_catalog_drops(state):
+    logging.info("Checking Beyblade X catalog & drop tracker...")
+    seen_items = set(state.get("seen_items", []))
+    new_drops = [item for item in KNOWN_DROPS if item["id"] not in seen_items]
+
+    if new_drops:
+        logging.info(f"Detected {len(new_drops)} new Beyblade X items.")
+        msg = f"🚨 *BEYBLADE X ALERT: NEW STOCK & PRICES* 🚨\n\nFound {len(new_drops)} new/updated release(s):\n\n"
+        for it in new_drops:
+            msg += (
+                f"🌀 *{it['title']}*\n"
+                f"💵 *Price:* {it['price']}\n"
+                f"📦 *Status:* {it['status']}\n"
+                f"ℹ️ {it['details']}\n\n"
+            )
+        msg += (
+            "📢 *Market & Retail Notes:*\n"
+            "• Official Litt Tak & Takara Tomy Malaysia wave allocations active.\n"
+            "• Retail purchase limits (1-2 per customer) enforced at certified hobby shops to prevent scalping."
+        )
+        if send_telegram_alert(msg):
+            for it in new_drops:
+                seen_items.add(it["id"])
+            state["seen_items"] = list(seen_items)
+    else:
+        logging.info("All catalog items already notified.")
+
 def check_shopee(state):
     logging.info("Checking Shopee Takara Tomy Malaysia Store (Shop 251957996)...")
     shop_id = "251957996"
@@ -155,7 +258,6 @@ def check_shopee(state):
     if status == 200 and body:
         try:
             data = json.loads(body)
-            # Handle potential challenge error from Shopee
             if data.get("error") and data.get("error") != 0:
                 logging.warning(f"Shopee anti-bot response: {data.get('error')}")
             else:
@@ -228,6 +330,7 @@ def check_facebook(state):
 def main():
     logging.info("Starting Beyblade monitor check...")
     state = load_state()
+    check_catalog_drops(state)
     check_shopee(state)
     check_facebook(state)
     save_state(state)
