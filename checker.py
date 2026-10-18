@@ -97,15 +97,50 @@ KNOWN_DROPS = [
     },
     {
         "id": "CX-20",
-        "title": "CX-20 Customize Set C",
-        "price": "RM 459.90 (Pre-order: $149 - $162 USD)",
-        "status": "Upcoming November 2026 Wave / Pre-Orders Live",
-        "details": "Massive high-tier competitive deck bundle with rare customization ratchets and bits."
+        "title": "CX-20 Customize Set C (Phoenix Force WHM-65MT)",
+        "price": "RM 459.90 (MSRP: ¥6,600 / Pre-order: $149 USD)",
+        "status": "Upcoming November 21, 2026 Wave / Pre-Orders Live",
+        "details": "Massive high-tier competitive deck bundle with rare customization ratchets and bits featuring Phoenix Force."
+    },
+    {
+        "id": "BX-54",
+        "title": "BX-54 Booster SiegSuperion 0-70LP",
+        "price": "RM 56.90 - RM 64.90 (MSRP: ¥1,600)",
+        "status": "Upcoming November 2026 Lineup Drop",
+        "details": "High-velocity counter-attacker featuring the new Superion blade paired with 0-70 ratchet and Low Point (LP) bit."
+    },
+    {
+        "id": "CX-00-TIGA",
+        "title": "CX-00 Collaboration Starter: Tiga Rage FT3-60T",
+        "price": "RM 89.90 - RM 99.90 (MSRP: ¥2,400)",
+        "status": "New Tokusatsu Crossover Drop",
+        "details": "Official Ultraman Tiga collaboration featuring exclusive Tiga Lock Chip, Flat Taper (FT) bit, and 3-60 ratchet."
+    },
+    {
+        "id": "UX-22",
+        "title": "UX-22 Unique Line System Expansion Wave",
+        "price": "RM 89.90 - RM 109.90 (MSRP: ¥2,420)",
+        "status": "Pre-Orders & Allocations Open (December 2026 Release)",
+        "details": "Next-generation UX blade with external perimeter metal distribution, engineered for high-recoil stamina battles."
+    },
+    {
+        "id": "CX-21",
+        "title": "CX-21 Random Booster Vol. 12 (6 Types)",
+        "price": "RM 52.90 per pack / RM 310.00 confirmed set (MSRP: ¥1,400)",
+        "status": "Lineup Announcement (Winter 2026 / Early 2027)",
+        "details": "Full Custom Line (CX) expand blade variations including rare prize assist ratchets and new bit colorways."
+    },
+    {
+        "id": "PROMO-ASIA2026",
+        "title": "Takara Tomy Asia Championship & GP 2026 Bangkok Allocations",
+        "price": "Official Tournament Promotional & Retail Campaign",
+        "status": "Official Distributor Announcement (October 2026)",
+        "details": "Litt Tak and regional certified hobby shops announce tournament qualifiers and promotional commemorative prize gear allocations."
     }
 ]
 
 PRODUCT_PATTERN = re.compile(
-    r"\b(beyblade|bx-\d+|ux-\d+|cx-\d+|bxc-\d+|luster\s*dragoon|crocotread|drake|dragoon|silver\s*wolf|samurai\s*saber|phoenix|wizard\s*rod|hellsnether|bahamut|aero\s*pegasus|valkyrie)\b",
+    r"\b(beyblade|bx-\d+|ux-\d+|cx-\d+|bxc-\d+|luster\s*dragoon|crocotread|drake|dragoon|silver\s*wolf|samurai\s*saber|phoenix|wizard\s*rod|hellsnether|bahamut|aero\s*pegasus|valkyrie|siegsuperion|superion|tiga)\b",
     re.IGNORECASE
 )
 ACTION_PATTERN = re.compile(
