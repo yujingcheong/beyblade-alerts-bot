@@ -131,11 +131,74 @@ KNOWN_DROPS = [
         "details": "Full Custom Line (CX) expand blade variations including rare prize assist ratchets and new bit colorways."
     },
     {
-        "id": "PROMO-ASIA2026",
-        "title": "Takara Tomy Asia Championship & GP 2026 Bangkok Allocations",
-        "price": "Official Tournament Promotional & Retail Campaign",
-        "status": "Official Distributor Announcement (October 2026)",
-        "details": "Litt Tak and regional certified hobby shops announce tournament qualifiers and promotional commemorative prize gear allocations."
+        "id": "TRU-MY-BX53-STOCK",
+        "title": "BX-53 All-in-One Stadium Set (Aero Pegasus 3-70A) - Toys\"R\"Us & Retail Wave",
+        "price": "RM 329.90 (MSRP: ¥7,480)",
+        "status": "Late October 2026 Store Allocation Arrival",
+        "details": "Flagship complete battle set featuring the exclusive Aero Pegasus 3-70A, WizardArrow 2.0 4-80B, KnightShield 2.0 3-80N, redesigned battle stadium, and winder launchers."
+    },
+    {
+        "id": "HASBRO-2026-PRICE",
+        "title": "Hasbro Beyblade X 2026 Retail & Tariff Price Restructure",
+        "price": "Boosters: ~$9.99 USD | Starters: ~$12.99 - $14.99 USD | Dual Sets: ~$17.99 - $35.00 USD",
+        "status": "Hasbro / Retail Pricing Announcement",
+        "details": "Updated official MSRP tiers rolled out across major retailers (Amazon, Walmart, Target) reflecting 2026 manufacturing and tariff adjustments."
+    },
+    {
+        "id": "TTM-PREORDERS-NOV",
+        "title": "CX-20 Customize Set C (Phoenix Force) & BX-54 SiegSuperion Pre-Order Batch",
+        "price": "CX-20: ¥6,600 (RM 459.90) | BX-54: ¥1,600 (RM 59.90)",
+        "status": "Pre-Orders Live / Late November 2026 Allocation",
+        "details": "Takara Tomy Mall and regional export vendors (AmiAmi, PlazaJapan) confirm delivery schedules for the 72-combination Phoenix Force WHM-65MT set and SiegSuperion 0-70LP."
+    },
+    {
+        "id": "PROMO-BANGKOK-GP2026",
+        "title": "Beyblade X GP 2026 Bangkok Finals Commemorative Prize Gear",
+        "price": "Official Tournament Commemorative Prize",
+        "status": "December 2026 Championship Announcement",
+        "details": "Takara Tomy unveils the limited commemorative BahamutBlitz BK1-50I (Metal Coat Edition) prize gear allocations for the December 2026 Bangkok Grand Prix Finals."
+    },
+    {
+        "id": "CORO-CLOCK-MIRAGE",
+        "title": "Clock Mirage 4-55S (Monthly CoroCoro Exclusive Reader Campaign)",
+        "price": "¥1,980 (~RM 89.90) / Reader Ticket",
+        "status": "Newly Announced (October 2026 Issue) / Late December 2026 Distribution",
+        "details": "Unveiled in Monthly CoroCoro Comic! Elite Stamina-type blade with new 4-55 ratchet and S (Spike/Sharp) bit variant. Mail-in reader applications open through late 2026."
+    },
+    {
+        "id": "CONAN-KIDHUNT-K470TK",
+        "title": "KidHunt K4-70TK Metal Coat: White (Detective Conan × Kaito Kid Special Edition)",
+        "price": "¥2,600 (RM 119.90)",
+        "status": "Active Reader Mail-Order Application (Deadline: November 17, 2026)",
+        "details": "Official crossover with Detective Conan! Features Hunt Main Blade, K (Knuckle) Assist Blade, Lock Chip: Kid, height-adjustable Trans Kick (TK) Bit, bundled with Detective Conan PR promo card."
+    },
+    {
+        "id": "GP-BANGKOK-2026-RULES",
+        "title": "Beyblade X Grand Prix Final 2026 (Bangkok, Dec 12–13, 2026) Rules & Schedule",
+        "price": "Tournament Qualified Entry / Official Circuit Merchandise",
+        "status": "Major Event & Tournament Announcement (October 2026 Briefing)",
+        "details": "Takara Tomy finalized official rules and tournament formats for the Grand Prix 2026 Finals in Bangkok, Thailand. Exclusive BahamutBlitz BK1-50I (Metal Coat Edition) prize allocations confirmed for finalists."
+    },
+    {
+        "id": "HASBRO-WAVE4-2026",
+        "title": "Hasbro Beyblade X Wave 4 / Fall 2026 Retail Drop (Roar Tyranno & Gale Wyvern)",
+        "price": "Starters: $12.99 USD (~RM 58.00) | Dual Packs: $19.99 USD (~RM 89.00)",
+        "status": "In Stock / Shipping across Target, Walmart & Amazon",
+        "details": "Hasbro international expansion wave bringing localized Western packaging for Roar Tyranno 9-60GF, Bite Croc, and Gale Wyvern 5-80O with stadium-ready launcher sets."
+    },
+    {
+        "id": "BX-55-WINTER-TEASER",
+        "title": "BX-55 Booster (Winter 2026 Lineup Announcement)",
+        "price": "MSRP: ¥1,600 - ¥2,400 (TBA)",
+        "status": "Upcoming Lineup Announcement (December 2026 / Early 2027)",
+        "details": "Takara Tomy teases the upcoming BX-55 release following November's SiegSuperion 0-70LP, introducing next-generation gear ratio ratchets and high-impact contact points for winter competitive play."
+    },
+    {
+        "id": "TRU-MY-RESTOCK-OCT",
+        "title": "BX-52 Starter Luster Dragoon & BX-56 String Launcher L - Retail Restock Wave",
+        "price": "BX-52: RM 75.90 - RM 94.90 | BX-56: RM 49.90",
+        "status": "Store Restock Arrived (Toys\"R\"Us Malaysia, C Society, KK Toys)",
+        "details": "Second retail stock wave arrived at certified Malaysian hobby outlets. Features the left-spin BX-52 Starter Luster Dragoon 6-60LC and matching BX-56 String Launcher L."
     }
 ]
 
@@ -241,6 +304,25 @@ def send_telegram_alert(text):
                     return True
                 else:
                     logging.error(f"Telegram error: {res}")
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="replace")
+            logging.warning(f"Telegram HTTP Error {e.code}: {err_body}, retrying plain text...")
+            try:
+                payload.pop("parse_mode", None)
+                req_retry = urllib.request.Request(
+                    url,
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"}
+                )
+                with urllib.request.urlopen(req_retry, timeout=15, context=ctx) as resp_retry:
+                    res_retry = json.loads(resp_retry.read().decode("utf-8", errors="replace"))
+                    if res_retry.get("ok"):
+                        logging.info("Telegram notification sent successfully (plain text retry).")
+                        return True
+                    else:
+                        logging.error(f"Telegram retry error: {res_retry}")
+            except Exception as retry_e:
+                logging.error(f"Telegram retry failed: {retry_e}")
         except Exception as e:
             logging.error(f"Failed to send Telegram message via urllib: {e}")
         return False
