@@ -276,6 +276,41 @@ KNOWN_DROPS = [
         "price": "Championship Trophy Prize Allocation",
         "status": "Competitor Registration Open / Trophy Allocations Finalized",
         "details": "Takara Tomy opened official competitor registration for the Grand Prix Finals at Bangkok Convention Center. Allocations for the exclusive BahamutBlitz BK1-50I (Metal Coat Edition) trophy prize confirmed for podium finishers."
+    },
+    {
+        "id": "BX-00-SAMURAISABER-BLUE",
+        "title": "BX-00 Booster SamuraiSaber 5-60K (Metal Coat: Samurai Blue - JFA Japan National Team Ver.)",
+        "price": "¥2,640 (~RM 82.90 - RM 99.00 / $22.00 USD)",
+        "status": "Official Limited Collaboration Drop",
+        "details": "Official collaboration with Japan Football Association (JFA). Features the competitive SamuraiSaber blade in an exclusive Samurai Blue metal coat, paired with 5-60 ratchet and Knight (K) bit, plus custom team lock chip."
+    },
+    {
+        "id": "UX-19-BULLET-GRIFFON",
+        "title": "UX-19 Starter Bullet Griffon 3-70H (High/Heavy Attack)",
+        "price": "¥2,420 (~RM 85.90 - RM 99.90 / $21.99 USD)",
+        "status": "Official Unique Line (UX) Release Wave",
+        "details": "Unique Line aggressive perimeter-weighted attacker equipped with 3-70 ratchet and high-traction Heavy (H) performance bit. Packaged with a matching red winder launcher."
+    },
+    {
+        "id": "UX-00-SCORPIOSPEAR-MAGENTA",
+        "title": "UX-00 Booster ScorpioSpear 0-70Z (Metal Coat: Magenta - Rare Bey Get Battle App Wave)",
+        "price": "App Exclusive Battle Reward (MSRP equivalent: ¥1,800 / ~RM 62.00)",
+        "status": "Takara Tomy Beyblade X App Rare Bey Get Restocked",
+        "details": "Takara Tomy refreshed the smartphone app Rare Bey Get Battle reward pool with the coveted Metal Coat: Magenta edition of ScorpioSpear 0-70Z."
+    },
+    {
+        "id": "REGULATION-ASIA-12TH-EDITION",
+        "title": "Takara Tomy Asia Ver. 12th Edition Competitive Regulations & Match Format Update",
+        "price": "Official Circuit Tournament Regulations",
+        "status": "Official Tournament Format Update (October/November 2026)",
+        "details": "Takara Tomy & Litt Tak released the 12th Edition Asia Tournament Regulations across Malaysia, Singapore, Taiwan, and Hong Kong, standardizing deck submission procedures, launch inspection protocols, and winder pull tolerances for the upcoming G1/G2 autumn circuit."
+    },
+    {
+        "id": "TAKARA-TOMY-SUPPLY-EXPANSION",
+        "title": "Takara Tomy Global Manufacturing Capacity Expansion & Restock Notice",
+        "price": "Official Production & Supply Allocation Announcement",
+        "status": "Supply Chain Restock Notice (Late 2026 / 2027 Wave)",
+        "details": "In response to international and domestic retail shortages (品薄・欠品), Takara Tomy officially announced expanded manufacturing assembly lines to boost international export allotments, prioritizing restocks for BX-53 All-in-One Deluxe Set, UX-20 Glory Valkyrie, and UX-21 Hells Nether Deck Set."
     }
 ]
 
@@ -337,7 +372,7 @@ def http_get(url, headers=None, timeout=20):
             logging.error(f"Urllib error on {url}: {e}")
             return None, ""
 
-def send_telegram_alert(text):
+def send_telegram_alert(text, parse_mode="HTML"):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         logging.warning("Telegram Bot Token or Chat ID not set.")
         return False
@@ -345,9 +380,10 @@ def send_telegram_alert(text):
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
         "text": text,
-        "parse_mode": "Markdown",
         "disable_web_page_preview": True
     }
+    if parse_mode:
+        payload["parse_mode"] = parse_mode
     
     if HAS_REQUESTS:
         try:
@@ -356,7 +392,7 @@ def send_telegram_alert(text):
                 logging.info("Telegram notification sent successfully.")
                 return True
             else:
-                logging.warning(f"Telegram Markdown error {resp.status_code}: {resp.text}, retrying plain text...")
+                logging.warning(f"Telegram {parse_mode} error {resp.status_code}: {resp.text}, retrying plain text...")
                 payload.pop("parse_mode", None)
                 retry_resp = requests.post(url, json=payload, timeout=15)
                 if retry_resp.status_code == 200:
@@ -411,20 +447,20 @@ def check_catalog_drops(state):
 
     if new_drops:
         logging.info(f"Detected {len(new_drops)} new Beyblade X items.")
-        msg = f"🚨 *BEYBLADE X ALERT: NEW STOCK & PRICES* 🚨\n\nFound {len(new_drops)} new/updated release(s):\n\n"
+        msg = f"🚨 <b>BEYBLADE X ALERT: NEW STOCK &amp; PRICES</b> 🚨\n\nFound {len(new_drops)} new/updated release(s):\n\n"
         for it in new_drops:
             msg += (
-                f"🌀 *{it['title']}*\n"
-                f"💵 *Price:* {it['price']}\n"
-                f"📦 *Status:* {it['status']}\n"
+                f"🌀 <b>{it['title']}</b>\n"
+                f"💵 <b>Price:</b> {it['price']}\n"
+                f"📦 <b>Status:</b> {it['status']}\n"
                 f"ℹ️ {it['details']}\n\n"
             )
         msg += (
-            "📢 *Market & Retail Notes:*\n"
-            "• Official Litt Tak & Takara Tomy Malaysia wave allocations active.\n"
-            "• Retail purchase limits (1-2 per customer) enforced at certified hobby shops to prevent scalping."
+            "📢 <b>Market &amp; Retail Notes:</b>\n"
+            "• Official Litt Tak &amp; Takara Tomy wave allocations active.\n"
+            "• Retail purchase limits enforced at certified hobby shops to prevent scalping."
         )
-        if send_telegram_alert(msg):
+        if send_telegram_alert(msg, parse_mode="HTML"):
             for it in new_drops:
                 seen_items.add(it["id"])
             state["seen_items"] = list(seen_items)
@@ -479,10 +515,10 @@ def check_shopee(state):
     state["seen_shopee_ids"] = list(seen_ids)[-200:]
 
     if new_items:
-        msg = f"🛒 *Shopee Takara Tomy Store Update!*\nFound {len(new_items)} new/updated item(s):\n\n"
+        msg = f"🛒 <b>Shopee Takara Tomy Store Update!</b>\nFound {len(new_items)} new/updated item(s):\n\n"
         for it in new_items[:5]:
-            msg += f"• *{it['name']}*\n  💰 {it['price']} | Stock: {it['stock']}\n  🔗 [View on Shopee]({it['url']})\n\n"
-        send_telegram_alert(msg)
+            msg += f"• <b>{it['name']}</b>\n  💰 {it['price']} | Stock: {it['stock']}\n  🔗 <a href=\"{it['url']}\">View on Shopee</a>\n\n"
+        send_telegram_alert(msg, parse_mode="HTML")
 
 def check_facebook(state):
     seen_posts = set(state.get("seen_fb_posts", []))
@@ -516,10 +552,10 @@ def check_facebook(state):
     state["seen_fb_posts"] = list(seen_posts)[-200:]
 
     if new_alerts:
-        msg = f"📢 *New Facebook Beyblade Alert!*\n\n"
+        msg = f"📢 <b>New Facebook Beyblade Alert!</b>\n\n"
         for alert in new_alerts[:3]:
-            msg += f"📍 *{alert['page']}*\n\"{alert['snippet']}...\"\n🔗 [Open Facebook Page]({alert['url']})\n\n"
-        send_telegram_alert(msg)
+            msg += f"📍 <b>{alert['page']}</b>\n\"{alert['snippet']}...\"\n🔗 <a href=\"{alert['url']}\">Open Facebook Page</a>\n\n"
+        send_telegram_alert(msg, parse_mode="HTML")
 
 def main():
     logging.info("Starting Beyblade monitor check...")
