@@ -199,6 +199,41 @@ KNOWN_DROPS = [
         "price": "BX-52: RM 75.90 - RM 94.90 | BX-56: RM 49.90",
         "status": "Store Restock Arrived (Toys\"R\"Us Malaysia, C Society, KK Toys)",
         "details": "Second retail stock wave arrived at certified Malaysian hobby outlets. Features the left-spin BX-52 Starter Luster Dragoon 6-60LC and matching BX-56 String Launcher L."
+    },
+    {
+        "id": "UX-20-GLORY-VALKYRIE",
+        "title": "UX-20 Starter Glory Valkyrie LF (Metal Coat: White)",
+        "price": "RM 119.90 - RM 139.90 (MSRP: ¥2,750)",
+        "status": "Official UX Series Release Drop",
+        "details": "Unique Line bound/spring-loaded attack starter set featuring integrated ratchet blade architecture, Low Flat (LF) bit, and custom Blue String Launcher."
+    },
+    {
+        "id": "CX-00-VALKYRIE-GUNMETAL",
+        "title": "CX-00 ValkyrieVolt S4-70V (Gunmetal Version)",
+        "price": "App Campaign Exclusive / Premium X Member Lottery",
+        "status": "Promotional Announcement (Campaign Starts Nov 5, 2026)",
+        "details": "Custom Line (CX) Attack-type combination featuring tactical gunmetal Volt main blade, S4-70 ratchet, V bit, and heavy metal-equipped Valkyrie Lock Chip."
+    },
+    {
+        "id": "HASBRO-NFL-COLLAB",
+        "title": "Hasbro Beyblade X - NFL: AFC vs. NFC Crossover Expansion",
+        "price": "RM 112.00 ($24.99 USD)",
+        "status": "Fall 2026 Sports Expansion Retail Drop",
+        "details": "Hasbro official sports collaboration bundle introducing puck-style tops: Brave S6-70H (NFC) & Arc R9-60LO (AFC) with dual stadium entry."
+    },
+    {
+        "id": "CORO-PEGASUS-BLUE-LEAK",
+        "title": "Aero Pegasus (Pegasus Blue / Mass Production Retail Booster)",
+        "price": "MSRP: ¥1,600 (Est. RM 62.90)",
+        "status": "CoroCoro Leak & Winter 2026 Allocation Teaser",
+        "details": "Takara Tomy teases standalone mass-production 'Pegasus Blue' Aero Pegasus booster following high demand for the BX-53 All-in-One deluxe stadium set."
+    },
+    {
+        "id": "V2-MOLD-UPDATE-2026",
+        "title": "Takara Tomy Meta Revision: V2 Mold Upgrades (DranSword 2.0 / 36g WizardArrow)",
+        "price": "Tournament Legal Production Update",
+        "status": "Official Production & Tournament Update",
+        "details": "Takara Tomy implements reinforced V2 mold weight revisions across early classic releases to rebalance the competitive tournament meta."
     }
 ]
 
