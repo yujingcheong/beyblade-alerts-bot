@@ -311,11 +311,60 @@ KNOWN_DROPS = [
         "price": "Official Production & Supply Allocation Announcement",
         "status": "Supply Chain Restock Notice (Late 2026 / 2027 Wave)",
         "details": "In response to international and domestic retail shortages (品薄・欠品), Takara Tomy officially announced expanded manufacturing assembly lines to boost international export allotments, prioritizing restocks for BX-53 All-in-One Deluxe Set, UX-20 Glory Valkyrie, and UX-21 Hells Nether Deck Set."
+    },
+    {
+        "id": "UX-11-IMPACT-DRAKE",
+        "title": "UX-11 Starter Impact Drake 9-60LR (Rubber Impact Attack Starter)",
+        "price": "¥2,420 (~RM 99.00 - RM 115.00 / $22.00 USD)",
+        "status": "Official Heavyweight Attack Drop / High Demand",
+        "details": "High-recoil Unique Line attack starter equipped with integrated rubber dragon-head wings on the blade, 9-60 ratchet, and aggressive Low Rush (LR) performance bit. Packaged with a custom Gunmetal × Red string launcher."
+    },
+    {
+        "id": "UX-12-GHOST-CIRCLE",
+        "title": "UX-12 Random Booster Vol. 5 (Ghost Circle 0-80GB)",
+        "price": "¥1,400 per booster (~RM 55.00 - RM 65.00 / $10.00 USD)",
+        "status": "Official Random Booster Assortment Drop",
+        "details": "Assortment introducing the smooth Stamina-type perimeter blade Ghost Circle paired with the 0-80 ratchet and Gear Ball (GB) bit, alongside 5 randomized configurations including Shinobi Shadow and Leon Claw recolors."
+    },
+    {
+        "id": "UX-10-CUSTOMIZE-SET-U",
+        "title": "UX-10 Customize Set U (Knight Mail 3-85BS & Ptera Swing 7-70RA)",
+        "price": "¥4,950 (~RM 179.00 - RM 199.00 / $45.00 USD)",
+        "status": "Premier 3-Blade Defense & Customization Set",
+        "details": "Premier competitive customization pack featuring Knight Mail with internal chain-bound shock absorption, Ptera Swing 7-70RA (Rubber Accel), plus metallic recolors of Hells Hammer (Blue) and Tyranno Beat (Red)."
+    },
+    {
+        "id": "UX-08-SILVER-WOLF",
+        "title": "UX-08 Starter Silver Wolf 3-80FB (Free Ball Stamina Starter)",
+        "price": "¥1,980 (~RM 79.90 - RM 89.90 / $15.00 USD)",
+        "status": "In Stock / Competitive Stamina Meta Dominator",
+        "details": "High-tier Stamina-type UX blade with free-spinning outer metal distribution, 3-80 ratchet, and the game-changing Free Ball (FB) POM bearing ball bit."
+    },
+    {
+        "id": "BX-38-CRIMSON-GARUDA",
+        "title": "BX-38 Booster Crimson Garuda 4-70TP (Balance Type)",
+        "price": "¥1,400 (~RM 55.00 - RM 65.00 / $10.00 USD)",
+        "status": "Official Booster Release Drop",
+        "details": "Balance-oriented Basic Line booster featuring sharp aerodynamic wing blades, 4-70 ratchet, and Taper Point (TP) hybrid performance bit."
+    },
+    {
+        "id": "BX-39-SHELTER-DRAKE",
+        "title": "BX-39 Random Booster: Shelter Drake Select (7-80GP)",
+        "price": "¥1,400 per booster (~RM 55.00 - RM 65.00 / $10.00 USD)",
+        "status": "Official Select Assortment Drop",
+        "details": "Defense-focused Select volume with 3 colorways of ShelterDrake, featuring the prize configuration 7-80GP with Gear Point bit for counter-attack bursts."
+    },
+    {
+        "id": "GLOBAL-GP2026-BANGKOK-DETAILS",
+        "title": "Official BEYBLADE X Grand Prix Final 2026 (Bangkok) Circuit & Qualifier Update",
+        "price": "Official Global Championship Event",
+        "status": "ADK Emotions NY & Takara Tomy Global Announcement",
+        "details": "Global qualifying circuit structure confirmed for the first-ever unified Beyblade X Grand Prix Final in Bangkok, Thailand (Dec 2026). Features Regular Class (Ages 6–12) and Open Class (Ages 6+), with direct seed for the Tokyo X-TREME CUP GP champion."
     }
 ]
 
 PRODUCT_PATTERN = re.compile(
-    r"\b(beyblade|bx-\d+|ux-\d+|cx-\d+|bxc-\d+|luster\s*dragoon|crocotread|drake|dragoon|silver\s*wolf|samurai\s*saber|phoenix|wizard\s*rod|hellsnether|bahamut|aero\s*pegasus|valkyrie|siegsuperion|superion|tiga)\b",
+    r"\b(beyblade|bx-\d+|ux-\d+|cx-\d+|bxc-\d+|luster\s*dragoon|crocotread|drake|dragoon|silver\s*wolf|samurai\s*saber|phoenix|wizard\s*rod|hellsnether|bahamut|aero\s*pegasus|valkyrie|siegsuperion|superion|tiga|knight\s*mail|garuda|ghost\s*circle)\b",
     re.IGNORECASE
 )
 ACTION_PATTERN = re.compile(
