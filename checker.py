@@ -360,6 +360,188 @@ KNOWN_DROPS = [
         "price": "Official Global Championship Event",
         "status": "ADK Emotions NY & Takara Tomy Global Announcement",
         "details": "Global qualifying circuit structure confirmed for the first-ever unified Beyblade X Grand Prix Final in Bangkok, Thailand (Dec 2026). Features Regular Class (Ages 6–12) and Open Class (Ages 6+), with direct seed for the Tokyo X-TREME CUP GP champion."
+    },
+    {
+        "id": "UX-09-SAMURAI-SABER",
+        "title": "UX-09 Starter Samurai Saber 2-70L",
+        "price": "¥3,300 (~RM 105.00 / $24.00 USD)",
+        "status": "Official UX Series Release Drop",
+        "details": "Right-spin attack starter featuring dynamic blade gimmick with retractable side protrusions that shift geometry on contact. Bundled with Hold Launcher and 2-70 Level bit."
+    },
+    {
+        "id": "UX-13-GOLEM-ROCK",
+        "title": "UX-13 Booster Golem Rock 1-60UN",
+        "price": "¥1,400 (~RM 52.90 / $10.00 USD)",
+        "status": "Official UX Defense Booster Drop",
+        "details": "Heavyweight Defense-type blade with concentrated center-of-gravity, paired with 1-60 ratchet and Unite (UN) defense/dash performance bit."
+    },
+    {
+        "id": "UX-14-SCORPIO-SPEAR",
+        "title": "UX-14 Starter ScorpioSpear 0-70Z (Retail Edition)",
+        "price": "¥2,420 (~RM 85.90 - RM 99.90 / $22.00 USD)",
+        "status": "Standard Unique Line Retail Release",
+        "details": "Stamina-type starter featuring retail edition ScorpioSpear equipped with 0-70 ratchet and Zap (Z) bit, plus custom winder launcher."
+    },
+    {
+        "id": "UX-15-SHARK-SCALE",
+        "title": "UX-15 SharkScale Deck Set",
+        "price": "¥4,950 (~RM 179.00 - RM 199.00 / $45.00 USD)",
+        "status": "Premier 3-Blade Customization Set",
+        "details": "Triple-blade tournament customization deck set featuring SharkScale with hydro-fin hydrodynamic recoil deflectors, specialized ratchets, and rare competitive bits."
+    },
+    {
+        "id": "UX-16-CLOCK-MIRAGE-SELECT",
+        "title": "UX-16 Random Booster: ClockMirage Select",
+        "price": "¥1,400 per booster (~RM 55.00 - RM 65.00 / $10.00 USD)",
+        "status": "Official Select Random Booster Drop",
+        "details": "Select volume containing 3 distinct colorways of the Stamina-type ClockMirage blade, including rare prize configurations."
+    },
+    {
+        "id": "UX-17-METEOR-DRAGOON",
+        "title": "UX-17 Starter MeteorDragoon 3-70J (Left-Spin)",
+        "price": "¥2,300 (~RM 79.90 - RM 95.00 / $21.00 USD)",
+        "status": "Official UX Left-Spin Starter",
+        "details": "Reverse-rotation (Left-Spin) Unique Line attacker equipped with 3-70 ratchet and high-grip Jog (J) bit, bundled with custom Long Winder L."
+    },
+    {
+        "id": "UX-18-RANDOM-BOOSTER-VOL8",
+        "title": "UX-18 Random Booster Vol. 8",
+        "price": "¥1,600 per booster (~RM 59.90 / $11.50 USD)",
+        "status": "High-Tier Random Booster Drop",
+        "details": "Assortment of 6 randomized competitive configurations featuring rare prize blades, metal-coated variants, and exclusive ratchet colorways."
+    },
+    {
+        "id": "BX-44-TRICERA-PRESS",
+        "title": "BX-44 Booster TriceraPress M-85BS",
+        "price": "¥1,400 (~RM 55.00 - RM 65.00 / $10.00 USD)",
+        "status": "Official Defense Booster Drop",
+        "details": "Heavy three-horned defense blade engineered for shock absorption, paired with Massive 85 (M-85) ratchet and Ball Sharp (BS) hybrid bit."
+    },
+    {
+        "id": "BX-45-SAMURAI-CALIBUR",
+        "title": "BX-45 Booster SamuraiCalibur 6-70M",
+        "price": "¥1,600 (~RM 59.90 - RM 68.00 / $12.00 USD)",
+        "status": "Official Attack Booster Drop",
+        "details": "Aggressive dual-slash blade SamuraiCalibur featuring 6-70 ratchet and Metal (M) solid-contact performance bit for extreme X-Dash velocity."
+    },
+    {
+        "id": "BX-46-BATTLE-ENTRY-INFINITY",
+        "title": "BX-46 Battle Entry Set Infinity",
+        "price": "¥6,600 (~RM 289.00 / $60.00 USD)",
+        "status": "Flagship Complete Battle Set",
+        "details": "Deluxe arena set containing the Infinity Stadium with continuous X-Line rails, two exclusive Beyblades with special metallic coatings, and two high-torque winder launchers."
+    },
+    {
+        "id": "BX-47-STRING-LAUNCHER-RED",
+        "title": "BX-47 String Launcher L (Red Ver.)",
+        "price": "¥1,100 (~RM 49.90 / $8.00 USD)",
+        "status": "Official Takara Tomy Accessory Drop",
+        "details": "Official high-power left-spin string launcher featuring vibrant Red and Black housing."
+    },
+    {
+        "id": "BX-48-RANDOM-BOOSTER-VOL9",
+        "title": "BX-48 Random Booster Vol. 9",
+        "price": "¥1,400 per booster (~RM 55.00 - RM 65.00 / $10.00 USD)",
+        "status": "Official Random Booster Wave",
+        "details": "6 random combinations featuring newly weighted basic blades and competitive ratchet profiles."
+    },
+    {
+        "id": "BX-50-RANDOM-BOOSTER-VOL11",
+        "title": "BX-50 Random Booster Vol. 11",
+        "price": "¥1,400 per booster (~RM 55.00 - RM 65.00 / $10.00 USD)",
+        "status": "Mid-Season Random Booster Wave",
+        "details": "Mid-season assortment bringing new stamina and balance configurations with metallic assist blades."
+    },
+    {
+        "id": "BX-51-STRING-LAUNCHER-GREEN",
+        "title": "BX-51 String Launcher (Black × Green Ver.)",
+        "price": "¥1,100 (~RM 49.90 / $8.00 USD)",
+        "status": "Official Accessory Release",
+        "details": "Right-spin high-durability string launcher in tactical Black and Neon Green colorway."
+    },
+    {
+        "id": "BX-00-25TH-ANNIV-DRAGOON",
+        "title": "BX-00 Beyblade 25th Anniversary Set (DragoonStorm 4-60RA)",
+        "price": "¥5,500 (~RM 249.00 / $50.00 USD)",
+        "status": "Collector's Commemorative Box Set",
+        "details": "Special 25th Anniversary commemorative box containing DragoonStorm remade in Beyblade X architecture with 4-60 ratchet and Rubber Accel (RA) bit."
+    },
+    {
+        "id": "BX-00-MAMMOTH-TUSK-BLACK",
+        "title": "BX-00 MammothTusk 2-80E (Metal Coat: Black)",
+        "price": "App Prize / Rare Bey Get (¥1,800 equiv. / ~RM 69.00)",
+        "status": "Rare Bey Get Battle Application Wave",
+        "details": "Limited Metal Coat: Black edition of MammothTusk with 2-80 ratchet and Elevate (E) bit distributed via the Beyblade X smartphone app."
+    },
+    {
+        "id": "GAME-BEYBLADE-X-XONE",
+        "title": "BEYBLADE X XONE (Nintendo Switch & Steam)",
+        "price": "¥8,228 (~RM 259.00 / $59.99 USD)",
+        "status": "Official Video Game Release Drop",
+        "details": "Official action battle video game published by FuRyu with local and online multiplayer. Package versions include exclusive physical Beyblade Shinobi Knife 4-60LF (Metal Coat: Blue)."
+    },
+    {
+        "id": "RETAIL-AMIAMI-BNB-PREORDERS",
+        "title": "AmiAmi & BeysandBricks Live Pre-Order & Restock Batch",
+        "price": "BX-54: ¥1,600 / CX-20: ¥6,600",
+        "status": "Live Retail Pre-Orders",
+        "details": "Major Japanese export and global retailers AmiAmi, PlazaJapan, and BeysandBricks open guaranteed preorder allocations for CX-20 Customize Set C (Phoenix Force) and BX-54 SiegSuperion."
+    },
+    {
+        "id": "CAMPAIGN-ROBLOX-BEYBLADE-CITY",
+        "title": "BEYBLADE CITY on Roblox & Global Virtual Arena Campaign",
+        "price": "Free Access / Digital Reward Codes",
+        "status": "Metaverse & Digital Promotional Campaign",
+        "details": "Official Takara Tomy digital world expansion in Roblox featuring virtual stadium battles, gear customization, and code redemptions for exclusive real-world app battle points."
+    },
+    {
+        "id": "HASBRO-WAVE5-2027-PREVIEW",
+        "title": "Hasbro Beyblade X Wave 5 & Expansion Distribution Preview",
+        "price": "Starters: $12.99 USD (~RM 58.00) | Dual Packs: $19.99 USD (~RM 89.00)",
+        "status": "Western Retail & Distribution Preview",
+        "details": "Official Hasbro retail update expanding North American and European store distributions with localized packaging for Samurai Saber and Crimson Garuda sets."
+    },
+    {
+        "id": "TT-GP2027-ANNOUNCEMENT",
+        "title": "BEYBLADE X GP 2027 Japan Championship & X-TREME CUP G1 2026-27 Announced",
+        "price": "Official Tournament Circuit Entry / Commemorative Allocations",
+        "status": "Official Announcement (October 15, 2026)",
+        "details": "Takara Tomy officially announced the premier GP 2027 Japan Championship alongside winter qualifier schedules for the X-TREME CUP G1 2026-27 tournament circuit across Japan."
+    },
+    {
+        "id": "PROMO-GP2026-BLACK-REVEAL",
+        "title": "BahamutBlitz BK1-50I Metal Coat: Black (GP 2026 Bangkok Commemorative Prize)",
+        "price": "Official Championship Finalist Commemorative Prize Allocation",
+        "status": "Physical Showcase at GP 2026 Tokyo Open Class Final (Oct 11, 2026)",
+        "details": "Revealed on stage at GP 2026 Tokyo: features multi-toned aesthetic with white outer layer, translucent gold/orange accents, and black perimeter coat for the December 2026 Bangkok Grand Prix Final."
+    },
+    {
+        "id": "ANIME-BAYKINGDOM-STREAMING",
+        "title": "Anime 'BEYBLADE X: Bay Kingdom Arc' (ベイキングダム編) Streaming on BeyTube",
+        "price": "Free Official Streaming Broadcast",
+        "status": "New Arc Streaming Broadcast Active (October 9, 2026 - Present)",
+        "details": "Takara Tomy premiered the high-stakes Bay Kingdom animation arc on BeyTube featuring brand new key visuals and the animated debut of CX and UX class battles."
+    },
+    {
+        "id": "CX00-TIGA-ADDITIONAL-RUN",
+        "title": "CX-00 Starter Tiga Rage FT3-60T (Ultraman Collab) Additional Production Run",
+        "price": "¥2,400 (~RM 89.90 - RM 99.90)",
+        "status": "Official Takara Tomy Mall Additional Production Batch Announced",
+        "details": "Following instant regional sellouts, Takara Tomy announced an additional made-to-order manufacturing batch for the popular Ultraman Tiga collaboration starter featuring Flat Taper (FT) bit."
+    },
+    {
+        "id": "APP-UPDATE-DEC2026-NOTICE",
+        "title": "Takara Tomy Beyblade X App: Shoot Gym Overhaul & Cloud Match Sunset Notice",
+        "price": "Official App System Update",
+        "status": "System Transition Notice (Deployment: Early December 2026)",
+        "details": "Takara Tomy notified users that Cloud Match will conclude in early December 2026 alongside a major rework to the Shoot Gym mechanics and reward battle point allocations."
+    },
+    {
+        "id": "G2-AUTUMN-2026-CIRCUIT",
+        "title": "BEYBLADE X X-TREME CUP G2 2026 Autumn Tournament Circuit",
+        "price": "Official Sanctioned Store Circuit Entry",
+        "status": "Active Autumn Circuit (October 6 – Late November 2026)",
+        "details": "Sanctioned Autumn G2 circuit rolling out across certified hobby shops and battle centers with certified G2 prize blades and official ranking point multipliers."
     }
 ]
 
@@ -496,23 +678,32 @@ def check_catalog_drops(state):
 
     if new_drops:
         logging.info(f"Detected {len(new_drops)} new Beyblade X items.")
-        msg = f"🚨 <b>BEYBLADE X ALERT: NEW STOCK &amp; PRICES</b> 🚨\n\nFound {len(new_drops)} new/updated release(s):\n\n"
-        for it in new_drops:
-            msg += (
-                f"🌀 <b>{it['title']}</b>\n"
-                f"💵 <b>Price:</b> {it['price']}\n"
-                f"📦 <b>Status:</b> {it['status']}\n"
-                f"ℹ️ {it['details']}\n\n"
-            )
-        msg += (
-            "📢 <b>Market &amp; Retail Notes:</b>\n"
-            "• Official Litt Tak &amp; Takara Tomy wave allocations active.\n"
-            "• Retail purchase limits enforced at certified hobby shops to prevent scalping."
-        )
-        if send_telegram_alert(msg, parse_mode="HTML"):
-            for it in new_drops:
-                seen_items.add(it["id"])
-            state["seen_items"] = list(seen_items)
+        batch_size = 3
+        batches = [new_drops[i:i + batch_size] for i in range(0, len(new_drops), batch_size)]
+        total_batches = len(batches)
+
+        for idx, batch in enumerate(batches, 1):
+            msg = f"🚨 <b>BEYBLADE X ALERT: NEW STOCK &amp; PRICES ({idx}/{total_batches})</b> 🚨\n\n"
+            for it in batch:
+                msg += (
+                    f"🌀 <b>{it['title']}</b>\n"
+                    f"💵 <b>Price:</b> {it['price']}\n"
+                    f"📦 <b>Status:</b> {it['status']}\n"
+                    f"ℹ️ {it['details']}\n\n"
+                )
+            if idx == total_batches:
+                msg += (
+                    "📢 <b>Market &amp; Retail Notes:</b>\n"
+                    "• Official Litt Tak &amp; Takara Tomy wave allocations active.\n"
+                    "• Retail purchase limits enforced at certified hobby shops."
+                )
+            if send_telegram_alert(msg, parse_mode="HTML"):
+                for it in batch:
+                    seen_items.add(it["id"])
+                state["seen_items"] = list(seen_items)
+                save_state(state)
+            import time
+            time.sleep(1)
     else:
         logging.info("All catalog items already notified.")
 
