@@ -234,6 +234,48 @@ KNOWN_DROPS = [
         "price": "Tournament Legal Production Update",
         "status": "Official Production & Tournament Update",
         "details": "Takara Tomy implements reinforced V2 mold weight revisions across early classic releases to rebalance the competitive tournament meta."
+    },
+    {
+        "id": "CORO-CLOCK-MIRAGE-FATE-BLACK",
+        "title": "Clock Mirage 4-55S Metal Coat: Black ('Rewinder of Fate' CoroCoro Manga Collab)",
+        "price": "¥2,600 (~RM 89.90 / $18.00 USD) Paid Mail-Order",
+        "status": "Monthly CoroCoro 'All Applicants Service' Paid Mail-Order Live",
+        "details": "Special collaborative edition celebrating Futa Kimura's 'Rewinder of Fate' (Unmei no Makimodoshi) serialization in CoroCoro Comic! Features custom Black Metal Coat finish on Clock Mirage with 4-55 low ratchet and Sharp (S) stamina bit."
+    },
+    {
+        "id": "BX-55-RANDOM-BOOSTER-VOL12",
+        "title": "BX-55 Random Booster Vol. 12 (Winter 2026 Confirmed Lineup)",
+        "price": "MSRP: ¥1,400 per booster (~RM 52.90 / $9.99 USD)",
+        "status": "Official Lineup & Release Confirmation",
+        "details": "Takara Tomy officially assigns BX-55 to Random Booster Vol. 12 scheduled for late December 2026 release following November's SiegSuperion. Features 6 randomized configurations with prize blade recolors and new bit variants."
+    },
+    {
+        "id": "UX-00-OROCHICLUSTER-APP-RESTOCK",
+        "title": "UX-00 Booster OrochiCluster 6-60LF (Rare Bey Get Battle Restock)",
+        "price": "App Prize / Tournament Lottery (MSRP equivalent: ¥1,800)",
+        "status": "Takara Tomy Beyblade X App Rare Bey Get Restocked",
+        "details": "High-stamina Unique Line hexagonal gear perimeter blade with 6-60 ratchet and Low Flat (LF) bit returned to the official app Rare Bey Get Battle reward pool."
+    },
+    {
+        "id": "HASBRO-WAVE4-ROARTYRANNO-BITECROC",
+        "title": "Hasbro Beyblade X Wave 4 Dual-Pack: Roar Tyranno 9-60GF & Bite Croc 3-60F",
+        "price": "$19.99 USD (~RM 89.90)",
+        "status": "In Stock & Shipping (Target, Walmart & Amazon US)",
+        "details": "Official Hasbro dual-pack retail arrival featuring exclusive Western colorways of Roar Tyranno 9-60GF paired with Bite Croc 3-60F for two-player battling right out of the box."
+    },
+    {
+        "id": "BX-49-DRANSTRIKE-RESTOCK-WAVE",
+        "title": "BX-49 Starter DranStrike 4-50FF (Meta Weight Revision Restock Wave)",
+        "price": "¥2,200 (RM 72.90 - RM 89.90)",
+        "status": "In Stock at Certified Regional Retailers & Importers",
+        "details": "Restock wave featuring the aggressive DranStrike blade with 4-50 low-profile ratchet and Free Flat (FF) hybrid bit, popular in competitive attack decks."
+    },
+    {
+        "id": "BEYBLADE-X-BANGKOK-GP2026-REGISTRATION",
+        "title": "Beyblade X GP 2026 Finals (Bangkok, Dec 12–13) - Competitor Registration & Prize Gear",
+        "price": "Championship Trophy Prize Allocation",
+        "status": "Competitor Registration Open / Trophy Allocations Finalized",
+        "details": "Takara Tomy opened official competitor registration for the Grand Prix Finals at Bangkok Convention Center. Allocations for the exclusive BahamutBlitz BK1-50I (Metal Coat Edition) trophy prize confirmed for podium finishers."
     }
 ]
 
